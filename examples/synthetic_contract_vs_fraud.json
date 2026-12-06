@@ -1,0 +1,203 @@
+{
+  "case_label": "Synthetic Example — Commercial Supply Advance Default vs. Fraud Boundary",
+  "declared_charges": ["Contract Fraud (Synthetic Art. 347 Demo)"],
+  "stage1": {
+    "document_counts": {
+      "complaint": 1,
+      "party_statements": 2,
+      "supply_contract": 1,
+      "bank_ledger": 1,
+      "shipping_logs": 0
+    },
+    "page_offset_map": {
+      "photo_index_offset": "Image 001 corresponds to printed Exhibit A p.1"
+    },
+    "entities": [
+      {
+        "entity_id": "ENT_BUYER",
+        "label": "Alex Han (Buyer / Complainant)",
+        "distinct_from": ["ENT_BROKER"]
+      },
+      {
+        "entity_id": "ENT_SUPPLIER",
+        "label": "Mina Cho (Supplier / Respondent)",
+        "distinct_from": []
+      },
+      {
+        "entity_id": "ENT_BROKER",
+        "label": "Alex Ham (Introducer — similar name, separate witness)",
+        "distinct_from": ["ENT_BUYER"]
+      }
+    ],
+    "acts": [
+      {
+        "act_id": "ACT_001",
+        "date": "2024-03-10",
+        "summary": "Advance wire of 30,000,000 KRW under Supply Contract #S-100.",
+        "source_ref": "Bank Ledger p.2"
+      },
+      {
+        "act_id": "ACT_002",
+        "date": "2024-04-02",
+        "summary": "Second advance wire of 20,000,000 KRW after customs delay notice.",
+        "source_ref": "Bank Ledger p.4"
+      }
+    ],
+    "digital_admissibility_precheck": [
+      {
+        "item": "Chat export 2024-03-01..2024-05-01",
+        "status": "ORIGINAL_HASH_PENDING"
+      }
+    ],
+    "contradictions": [
+      {
+        "topic": "Warehouse inventory on 2024-03-10",
+        "quote_a": "Stock is cleared and ready to ship next week (Chat p.3)",
+        "quote_b": "Upstream order was placed on 2024-03-18 (Respondent statement p.6)"
+      }
+    ]
+  },
+  "stage1_5": [
+    {
+      "act_date": "2024-04-02",
+      "eval_date": "2026-12-06",
+      "rule": {
+        "code": "FRAUD_347_DEMO",
+        "display_name": "Contract Fraud (Synthetic Art. 347 Demo)",
+        "statute_ref": "Criminal Act Art. 347(1) (Reference Model)",
+        "penalty_tier": "IMPRISONMENT_GE_10Y",
+        "prosecution_condition": "NONE",
+        "amendment_effective_date": "2025-12-23",
+        "aggravated_threshold_krw": 500000000
+      },
+      "acts": [
+        {"act_id": "ACT_001", "amount_krw": 30000000, "group_id": "GRP_S100"},
+        {"act_id": "ACT_002", "amount_krw": 20000000, "group_id": "GRP_S100"}
+      ]
+    }
+  ],
+  "stage2": [
+    {
+      "charge_name": "Contract Fraud (Synthetic Art. 347 Demo)",
+      "queries": {
+        "element_doctrine": "What distinguishes criminal deception at contract formation from subsequent civil non-performance?",
+        "fact_pattern": "Supplier accepts staged advance payments while overstating upstream stock readiness prior to delivery failure.",
+        "defense_win_query": "When does partial upstream ordering, real operating history, and post-contract market shock negate initial fraudulent intent?",
+        "procedural_query": "Whether two staged wires under a single supply contract constitute one continuous offense or separate concurrent acts."
+      },
+      "precedents": [
+        {
+          "precedent_id": "SYN-2024-0011",
+          "court": "Synthetic Appeals Court",
+          "date": "2024-06-15",
+          "direction": "CONVICTION",
+          "role_label": "PRO_CONVICTION",
+          "axis_scores": {
+            "statute_match": 25,
+            "actor_status": 18,
+            "act_structure": 22,
+            "object_amount_time": 12,
+            "court_role": 12
+          },
+          "core_doctrine": "Knowingly misrepresenting ready inventory while insolvent and diverting advances to unrelated debt supports deception and intent.",
+          "distinguishing": "Unlike SYN-2024-0011, current record has not yet established whether the 2024-03-10 account was insolvent or funds were diverted.",
+          "db_verified_3elem": true,
+          "is_primary_citation": true
+        },
+        {
+          "precedent_id": "SYN-2023-0088",
+          "court": "Synthetic District Court",
+          "date": "2023-11-20",
+          "direction": "ACQUITTAL",
+          "role_label": "DEFENSE_WIN",
+          "axis_scores": {
+            "statute_match": 25,
+            "actor_status": 17,
+            "act_structure": 20,
+            "object_amount_time": 11,
+            "court_role": 11
+          },
+          "core_doctrine": "Where a supplier executed genuine upstream deposits and failed due to later third-party default, breach remains civil without proof of initial intent.",
+          "distinguishing": "Differs if respondent's 2024-03-10 inventory statement is verified to be knowingly fabricated before ACT_001.",
+          "db_verified_3elem": true,
+          "is_primary_citation": true
+        }
+      ],
+      "adjacent_offenses": [
+        {
+          "offense": "Embezzlement (Synthetic fallback)",
+          "verdict": "NOT_APPLICABLE",
+          "note": "Advance sales price generally transfers ownership absent dedicated custody agreement."
+        }
+      ]
+    }
+  ],
+  "stage3": [
+    {
+      "unit_id": "UNIT_S100",
+      "charge_name": "Contract Fraud (Synthetic Art. 347 Demo)",
+      "mens_rea_anchor": "Evaluate deception and intent strictly as of 2024-03-10 (ACT_001) and 2024-04-02 (ACT_002), excluding hindsight from later default.",
+      "non_transfer_declaration": "Subsequent non-delivery and later contract default do not automatically prove initial deception or fraudulent intent at transfer.",
+      "elements": [
+        {
+          "element_name": "Deceptive misrepresentation (기망행위)",
+          "category": "OBJECTIVE",
+          "status": "UNMET_EVIDENCE",
+          "pro_facts": ["Chat excerpt states stock was ready next week (Chat p.3)."],
+          "con_facts": ["Original chat hash pending; respondent placed an upstream order on 2024-03-18 (Statement p.6)."],
+          "evidence_refs": ["Chat p.3", "Statement p.6"]
+        },
+        {
+          "element_name": "Disposition & causal transfer (처분행위·인과관계)",
+          "category": "OBJECTIVE",
+          "status": "MET",
+          "pro_facts": ["Two bank wires totaling 50,000,000 KRW verified in ledger (Bank Ledger p.2, p.4)."],
+          "con_facts": ["Respondent asserts buyer accepted customs-delay risk on ACT_002."],
+          "evidence_refs": ["Bank Ledger p.2", "Bank Ledger p.4"]
+        },
+        {
+          "element_name": "Intent to defraud at receipt (편취 고의)",
+          "category": "SUBJECTIVE",
+          "status": "UNMET_EVIDENCE",
+          "pro_facts": ["Timing gap between 2024-03-10 representation and 2024-03-18 upstream order."],
+          "con_facts": ["Active operating history claimed; use of the 50,000,000 KRW advance not yet traced."],
+          "evidence_refs": ["Statement p.6"]
+        }
+      ],
+      "statements": [
+        {
+          "speaker_id": "ENT_BUYER",
+          "statement_id": "STMT_BUYER_01",
+          "digital_admissibility_verified": false,
+          "slots": {
+            "consistency": "Consistent across complaint and interview regarding promised delivery week.",
+            "specificity": "Specifies exact wire dates and amounts matching bank ledger.",
+            "empirical_plausibility": "Commercially plausible reliance on ready-stock assurance.",
+            "fabrication_motive": "Civil recovery interest present; check objective corroboration.",
+            "objective_corroboration": "Wires corroborated; chat screenshot awaits original device/hash check."
+          }
+        }
+      ],
+      "bottlenecks": [
+        {
+          "unmet_element": "Intent to defraud at receipt (편취 고의)",
+          "evidence_target": "Respondent operating account flow (2024-03-01 to 2024-04-30) & upstream purchase invoice",
+          "fact_to_verify": "Whether the 50,000,000 KRW advance paid genuine upstream supply costs or unrelated personal debts.",
+          "disposition_if_confirmed": "REFER_PROSECUTION",
+          "disposition_if_unconfirmed": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "disposition_axis": "INSUFFICIENT_EVIDENCE",
+      "flip_conditions": [
+        "Flips to REFER_PROSECUTION if account tracing shows immediate diversion of advance funds to unrelated debt while insolvent on 2024-03-10."
+      ]
+    }
+  ],
+  "stage4": {
+    "red_team_vulnerabilities": [
+      "Appeal risk if ACT_002 (2024-04-02) is evaluated together with ACT_001 without checking updated delay knowledge.",
+      "Admissibility objection if unverified chat screenshot is cited as dispositive proof of misrepresentation."
+    ],
+    "decisive_variable_sentence": "The outcome turns on whether respondent's 2024-03-10 bank flow and upstream invoice confirm genuine supply performance or immediate diversion amid insolvency."
+  }
+}
